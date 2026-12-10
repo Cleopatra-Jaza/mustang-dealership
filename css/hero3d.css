@@ -1,0 +1,39 @@
+/* ============================================================
+   HERO3D.CSS — styles for the full-screen 3D hero
+   Uses the variables from style.css (--black, --red-bright…)
+   ============================================================ */
+.hero-bg {
+  background:
+    radial-gradient(ellipse at 72% 55%, rgba(214, 0, 28, 0.22), transparent 60%),
+    linear-gradient(180deg, #050506 0%, var(--black, #0a0a0b) 100%);
+}
+.hero-bg canvas#hero3d {
+  position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+  z-index: 1; opacity: 0; transition: opacity 1.2s var(--ease, ease);
+  touch-action: pan-y;
+}
+.hero-bg .hero-fallback { position: absolute; inset: 0; z-index: 0; transition: opacity 1s var(--ease, ease); }
+
+/* when the 3D scene is running: reveal canvas, hide the still photo */
+.hero.hero-3d-on canvas#hero3d { opacity: 1; }
+.hero.hero-3d-on .hero-fallback { opacity: 0; animation: none; }
+.hero.hero-3d-on .hero-overlay {
+  background:
+    linear-gradient(180deg, rgba(10, 10, 11, 0.55) 0%, transparent 28%, transparent 62%, rgba(10, 10, 11, 0.92) 100%),
+    linear-gradient(90deg, rgba(10, 10, 11, 0.55) 0%, transparent 55%);
+}
+
+/* hero text */
+.hero-content { position: relative; z-index: 2; max-width: 640px; }
+.hero-content .eyebrow { display: inline-block; }
+.hero-content h1 { text-wrap: balance; }
+.hero-content .hero-sub { margin-top: 4px; }
+.hero-content .hero-buttons .btn { min-width: 190px; text-align: center; }
+
+@media (max-width: 640px) {
+  .hero-bg canvas#hero3d { position: absolute; }
+  .hero-content { max-width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-bg canvas#hero3d { transition: none; }
+}
