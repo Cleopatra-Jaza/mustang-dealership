@@ -1,21 +1,21 @@
 ﻿<div align="center">
 
-<a href="https://cleopatra-jaza.github.io/mustang-dealership/">
+<a href="https://mustang-dealership.vercel.app/">
   <img src="assets/hero-3d-stage.svg" alt="Ford Mustang — Next-Gen 3D WebGL Showroom & Configurator" width="100%"/>
 </a>
 
 <br/>
 <br/>
 
-[![Live 3D Experience](https://img.shields.io/badge/LIVE_3D_EXPERIENCE-LAUNCH_SHOWROOM-d6001c?style=for-the-badge&logo=googlechrome&logoColor=white&labelColor=0a0a0b)](https://cleopatra-jaza.github.io/mustang-dealership/)
+[![Live 3D Experience](https://img.shields.io/badge/LIVE_3D_EXPERIENCE-LAUNCH_SHOWROOM-d6001c?style=for-the-badge&logo=googlechrome&logoColor=white&labelColor=0a0a0b)](https://mustang-dealership.vercel.app/)
 [![Three.js r128](https://img.shields.io/badge/THREE.JS-r128-000000?style=for-the-badge&logo=threedotjs&logoColor=white&labelColor=111111)](https://threejs.org/)
 [![Web Audio V8](https://img.shields.io/badge/WEB_AUDIO-V8_SYNTH-ff1a35?style=for-the-badge&logo=audacity&logoColor=white&labelColor=0a0a0b)](https://developer.mozilla.org/docs/Web/API/Web_Audio_API)
-[![360 Viewer](https://img.shields.io/badge/360°-INTERACTIVE_VIEWER-d6001c?style=for-the-badge&logo=spinrilla&logoColor=white&labelColor=0a0a0b)](https://cleopatra-jaza.github.io/mustang-dealership/mustangs.html)
+[![360 Viewer](https://img.shields.io/badge/360°-INTERACTIVE_VIEWER-d6001c?style=for-the-badge&logo=spinrilla&logoColor=white&labelColor=0a0a0b)](https://mustang-dealership.vercel.app/mustangs.html)
 [![Zero Dependencies](https://img.shields.io/badge/ZERO_DEPENDENCIES-STATIC_CLIENT-1f2937?style=for-the-badge&logo=stackblitz&logoColor=white&labelColor=0a0a0b)](#-developer-docs)
 
 <br/>
 
-<p align="center">🌐 <strong>Live Demo:</strong> <a href="https://cleopatra-jaza.github.io/mustang-dealership/">https://cleopatra-jaza.github.io/mustang-dealership/</a></p>
+<p align="center">🌐 <strong>Live Demo:</strong> <a href="https://mustang-dealership.vercel.app/">https://mustang-dealership.vercel.app/</a></p>
 
 <br/>
 
@@ -31,7 +31,7 @@
 <table>
   <tr>
     <td align="center" valign="top">
-      <a href="https://cleopatra-jaza.github.io/mustang-dealership/mustangs.html">
+      <a href="https://mustang-dealership.vercel.app/mustangs.html">
         <img src="assets/cars/mustang-dark-horse-2024.webp" alt="2024 Mustang Dark Horse" width="280"/>
       </a>
       <br/><br/>
@@ -40,7 +40,7 @@
       <sub><b>Starting at ₹1,85,00,000</b></sub>
     </td>
     <td align="center" valign="top">
-      <a href="https://cleopatra-jaza.github.io/mustang-dealership/mustangs.html">
+      <a href="https://mustang-dealership.vercel.app/mustangs.html">
         <img src="assets/cars/mustang-dark-horse-premium-2024.webp" alt="2024 Mustang Dark Horse Premium" width="280"/>
       </a>
       <br/><br/>
@@ -49,7 +49,7 @@
       <sub><b>Starting at ₹2,10,00,000</b></sub>
     </td>
     <td align="center" valign="top">
-      <a href="https://cleopatra-jaza.github.io/mustang-dealership/mustangs.html">
+      <a href="https://mustang-dealership.vercel.app/mustangs.html">
         <img src="assets/cars/mustang-gt-premium-2024.webp" alt="2024 Mustang GT Premium" width="280"/>
       </a>
       <br/><br/>
@@ -60,7 +60,7 @@
   </tr>
   <tr>
     <td align="center" valign="top">
-      <a href="https://cleopatra-jaza.github.io/mustang-dealership/mustangs.html">
+      <a href="https://mustang-dealership.vercel.app/mustangs.html">
         <img src="assets/cars/mustang-gt-2024.webp" alt="2024 Mustang GT" width="280"/>
       </a>
       <br/><br/>
@@ -69,7 +69,7 @@
       <sub><b>Starting at ₹1,45,00,000</b></sub>
     </td>
     <td align="center" valign="top">
-      <a href="https://cleopatra-jaza.github.io/mustang-dealership/mustangs.html">
+      <a href="https://mustang-dealership.vercel.app/mustangs.html">
         <img src="assets/cars/mustang-mach-1-2023.webp" alt="2023 Mustang Mach 1" width="280"/>
       </a>
       <br/><br/>
@@ -78,7 +78,7 @@
       <sub><b>Starting at ₹1,75,00,000</b></sub>
     </td>
     <td align="center" valign="top">
-      <a href="https://cleopatra-jaza.github.io/mustang-dealership/mustangs.html">
+      <a href="https://mustang-dealership.vercel.app/mustangs.html">
         <img src="assets/cars/mustang-ecoboost-2024.webp" alt="2024 Mustang EcoBoost" width="280"/>
       </a>
       <br/><br/>
@@ -89,7 +89,7 @@
   </tr>
   <tr>
     <td align="center" valign="top">
-      <a href="https://cleopatra-jaza.github.io/mustang-dealership/mustangs.html">
+      <a href="https://mustang-dealership.vercel.app/mustangs.html">
         <img src="assets/cars/mustang-convertible-2024.webp" alt="2024 Mustang Convertible" width="280"/>
       </a>
       <br/><br/>
@@ -100,7 +100,7 @@
     <td align="center" valign="middle" colspan="2">
       <sub><b>7 MODELS</b> • REAL ASSET GALLERY • 360° INSPECTION • LIVE CONFIGURATOR</sub>
       <br/><br/>
-      <a href="https://cleopatra-jaza.github.io/mustang-dealership/mustangs.html"><b>ENTER THE SHOWROOM →</b></a>
+      <a href="https://mustang-dealership.vercel.app/mustangs.html"><b>ENTER THE SHOWROOM →</b></a>
     </td>
   </tr>
 </table>
