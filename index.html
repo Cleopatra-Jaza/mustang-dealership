@@ -52,11 +52,10 @@
 <!-- HERO -->
 <section class="hero">
   <div class="hero-bg">
-    <!-- Fallback image if video fails / not present -->
-    
-    <!-- Optional: replace with your own looping drift video -->
+    <video id="heroVideo" class="hero-video" autoplay muted loop playsinline preload="metadata" poster="assets/images/hero-bg.jpg">
+      <source src="assets/hero.mp4" type="video/mp4">
+    </video>
     <img class="hero-fallback" src="assets/images/hero-bg.jpg" alt="Red Ford Mustang Mach 1" />
-    <canvas id="hero3d" aria-hidden="true"></canvas>
   </div>
   <div class="hero-overlay"></div>
   <!-- HERO CONTENT -->
@@ -71,10 +70,6 @@
     </div>
    </div>
   </div>
-  <div class="scroll-indicator"><span>Scroll</span></div>
-
-  
-
 
   <!-- HERO STATS -->
   <div class="hero-stats">
@@ -183,7 +178,5 @@
 
 <button class="back-to-top" aria-label="Back to top">↑</button>
 <script src="js/main.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="js/hero3d.js"></script>
 </body>
 </html>

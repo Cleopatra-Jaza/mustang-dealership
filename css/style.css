@@ -1,5 +1,5 @@
 /* ============================================================
-   MUSTANG DEALERSHIP — GLOBAL DESIGN SYSTEM
+   MUSTANG DEALERSHIP â€” GLOBAL DESIGN SYSTEM
    Premium dark automotive theme with red accents
    ============================================================ */
 
@@ -220,7 +220,7 @@ h3 { font-size: clamp(1.4rem, 2.4vw, 2rem); }
     radial-gradient(ellipse at 70% 40%, rgba(214,0,28,0.18), transparent 60%),
     linear-gradient(180deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.35) 40%, rgba(0,0,0,0.95) 100%);
 }
-.hero-content { padding-top: var(--nav-h); }
+.hero-content { padding-top: 0; max-width: min(700px, 92vw); }
 .hero-content h1 { color: var(--white); margin: 18px 0; text-shadow: 0 8px 40px rgba(0,0,0,0.7); }
 .hero-content h1 span { color: var(--red-bright); }
 .hero-sub { font-size: clamp(1rem, 1.6vw, 1.35rem); color: var(--light); opacity: 0.85; max-width: 520px; }

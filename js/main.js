@@ -69,45 +69,85 @@ const io = new IntersectionObserver((entries) => {
 document.querySelectorAll('.reveal, .car-card, .hero-stat').forEach(el => io.observe(el));
 
 /* ============================================================
-   ENGINE SOUND — Only on HOME & RACING pages
-   Uses Web Audio API to SYNTHESIZE a Mustang-like engine rumble
-   (no external file needed — works out of the box)
+   HERO VIDEO AUDIO + ENGINE SYNTH
+   - MUTE/UNMUTE button toggles hero/racing video audio smoothly.
+   - START ENGINE toggles the synthesized V8 (and can unmute video).
    ============================================================ */
 (function initEngineSound() {
   const startBtn = document.getElementById('engineBtn');
   const muteBtn  = document.getElementById('muteBtn');
+  const heroVideo = document.getElementById('heroVideo');
   const racingVideo = document.getElementById('racingVideo');
-  if (!startBtn && !muteBtn) return;
+  const mediaVideo = heroVideo || racingVideo;
+  if (!startBtn && !muteBtn && !mediaVideo) return;
 
-  let audioCtx, masterGain, oscillators = [], muted = false, running = false, lfo;
+  let audioCtx, masterGain, oscillators = [], lfo;
+  let synthMuted = false;
+  let synthRunning = false;
+
+  function getVideos() { return [heroVideo, racingVideo].filter(Boolean); }
+
+  function syncMuteButton() {
+    if (!muteBtn) return;
+    const vids = getVideos();
+    const isMuted = vids.length ? vids.every(v => v.muted) : synthMuted;
+    muteBtn.classList.toggle('off', isMuted);
+    muteBtn.innerHTML = isMuted
+      ? '🔇 <span class="txt">UNMUTE</span>'
+      : '🔊 <span class="txt">MUTE</span>';
+  }
+
+  function setVideoMuted(muted) {
+    getVideos().forEach(v => { v.muted = muted; });
+    if (masterGain && audioCtx) {
+      synthMuted = muted;
+      masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
+      masterGain.gain.linearRampToValueAtTime(muted ? 0 : (synthRunning ? 0.55 : 0), audioCtx.currentTime + 0.25);
+    }
+    syncMuteButton();
+  }
+
+  function toggleVideoMute() {
+    const vids = getVideos();
+    if (!vids.length) {
+      if (!audioCtx) { startEngine(); return; }
+      synthMuted = !synthMuted;
+      if (masterGain) {
+        masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
+        masterGain.gain.linearRampToValueAtTime(synthMuted ? 0 : (synthRunning ? 0.55 : 0), audioCtx.currentTime + 0.25);
+      }
+      syncMuteButton();
+      return;
+    }
+    const nextMuted = !vids.every(v => v.muted);
+    if (!nextMuted) {
+      vids.forEach(v => { const p = v.play(); if (p && p.catch) p.catch(() => {}); });
+    }
+    setVideoMuted(nextMuted);
+    showToast(nextMuted ? 'Sound muted.' : 'Sound on.');
+  }
 
   function buildEngine() {
     audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     masterGain = audioCtx.createGain();
     masterGain.gain.value = 0;
     masterGain.connect(audioCtx.destination);
-
-    // Low V8 rumble — several detuned saw oscillators
     const baseFreqs = [55, 82.5, 110, 165];
     baseFreqs.forEach((freq, i) => {
       const osc = audioCtx.createOscillator();
       const gain = audioCtx.createGain();
       const filter = audioCtx.createBiquadFilter();
-
       osc.type = i % 2 === 0 ? 'sawtooth' : 'square';
       osc.frequency.value = freq;
       filter.type = 'lowpass';
       filter.frequency.value = 420;
       gain.gain.value = 0.18 / (i + 1);
-
       osc.connect(filter);
       filter.connect(gain);
       gain.connect(masterGain);
       osc.start();
       oscillators.push(osc);
     });
-
-    // LFO for subtle engine "rev" wobble
     lfo = audioCtx.createOscillator();
     const lfoGain = audioCtx.createGain();
     lfo.frequency.value = 0.6;
@@ -120,49 +160,28 @@ document.querySelectorAll('.reveal, .car-card, .hero-stat').forEach(el => io.obs
   function startEngine() {
     if (!audioCtx) buildEngine();
     if (audioCtx.state === 'suspended') audioCtx.resume();
-    running = true;
+    synthRunning = true;
+    synthMuted = getVideos().length ? getVideos().every(v => v.muted) : false;
     masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
-    masterGain.gain.linearRampToValueAtTime(muted ? 0 : 0.55, audioCtx.currentTime + 0.9);
-
-    if (startBtn) {
-      startBtn.classList.add('off');
-      startBtn.innerHTML = '⏸ ENGINE ON';
+    masterGain.gain.linearRampToValueAtTime(synthMuted ? 0 : 0.55, audioCtx.currentTime + 0.9);
+    if (startBtn) { startBtn.classList.add('off'); startBtn.innerHTML = '⏸ ENGINE ON'; }
+    if (getVideos().length) {
+      getVideos().forEach(v => { const p = v.play(); if (p && p.catch) p.catch(() => {}); v.muted = false; });
     }
-    if (muteBtn) {
-      muteBtn.classList.remove('off');
-      muteBtn.innerHTML = '🔊 <span class="txt">MUTE</span>';
-    }
-    showToast('🔊 Engine sound activated — drive safely.');
+    syncMuteButton();
+    showToast('Engine sound activated.');
   }
 
   function stopEngine() {
     if (!audioCtx) return;
     masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
     masterGain.gain.linearRampToValueAtTime(0, audioCtx.currentTime + 0.5);
-    running = false;
-    if (startBtn) {
-      startBtn.classList.remove('off');
-      startBtn.innerHTML = '▶ START ENGINE';
-    }
+    synthRunning = false;
+    if (startBtn) { startBtn.classList.remove('off'); startBtn.innerHTML = '▶ START ENGINE'; }
   }
 
-  function toggleMute() {
-    if (!audioCtx) { startEngine(); return; }
-    muted = !muted;
-    masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
-    masterGain.gain.linearRampToValueAtTime(
-      muted ? 0 : (running ? 0.55 : 0), audioCtx.currentTime + 0.4
-    );
-    if (muteBtn) {
-      muteBtn.classList.toggle('off', muted);
-      muteBtn.innerHTML = muted
-        ? '🔇 <span class="txt">UNMUTE</span>'
-        : '🔊 <span class="txt">MUTE</span>';
-    }
-    // Sync with racing video audio too
-    if (racingVideo) racingVideo.muted = muted || !running;
-  }
-
-  if (startBtn) startBtn.addEventListener('click', () => running ? stopEngine() : startEngine());
-  if (muteBtn)  muteBtn.addEventListener('click', toggleMute);
+  getVideos().forEach(v => { v.muted = true; });
+  syncMuteButton();
+  if (startBtn) startBtn.addEventListener('click', () => synthRunning ? stopEngine() : startEngine());
+  if (muteBtn)  muteBtn.addEventListener('click', toggleVideoMute);
 })();

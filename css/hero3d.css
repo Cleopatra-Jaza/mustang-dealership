@@ -1,39 +1,141 @@
-/* ============================================================
-   HERO3D.CSS — styles for the full-screen 3D hero
-   Uses the variables from style.css (--black, --red-bright…)
+﻿/* ============================================================
+   HERO3D.CSS — hero media + layout (video-first)
    ============================================================ */
 .hero-bg {
   background:
-    radial-gradient(ellipse at 72% 55%, rgba(214, 0, 28, 0.22), transparent 60%),
+    radial-gradient(ellipse at 72% 55%, rgba(214, 0, 28, 0.20), transparent 60%),
     linear-gradient(180deg, #050506 0%, var(--black, #0a0a0b) 100%);
 }
-.hero-bg canvas#hero3d {
-  position: absolute; inset: 0; width: 100%; height: 100%; display: block;
-  z-index: 1; opacity: 0; transition: opacity 1.2s var(--ease, ease);
-  touch-action: pan-y;
+.hero-bg video.hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: 62% center;
+  z-index: 0;
+  filter: saturate(1.05) contrast(1.08) brightness(0.72);
+  transform: scale(1.01);
 }
-.hero-bg .hero-fallback { position: absolute; inset: 0; z-index: 0; transition: opacity 1s var(--ease, ease); }
+.hero-bg .hero-fallback {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% center;
+  z-index: -1;
+}
 
-/* when the 3D scene is running: reveal canvas, hide the still photo */
-.hero.hero-3d-on canvas#hero3d { opacity: 1; }
-.hero.hero-3d-on .hero-fallback { opacity: 0; animation: none; }
-.hero.hero-3d-on .hero-overlay {
+/* cinematic overlay: keeps white/red typography sharp */
+.hero-overlay {
   background:
-    linear-gradient(180deg, rgba(10, 10, 11, 0.55) 0%, transparent 28%, transparent 62%, rgba(10, 10, 11, 0.92) 100%),
-    linear-gradient(90deg, rgba(10, 10, 11, 0.55) 0%, transparent 55%);
+    linear-gradient(90deg,
+      rgba(5, 5, 6, 0.88) 0%,
+      rgba(5, 5, 6, 0.68) 28%,
+      rgba(5, 5, 6, 0.34) 52%,
+      rgba(5, 5, 6, 0.18) 72%,
+      rgba(5, 5, 6, 0.38) 100%),
+    linear-gradient(180deg,
+      rgba(5, 5, 6, 0.58) 0%,
+      rgba(5, 5, 6, 0.10) 28%,
+      rgba(5, 5, 6, 0.18) 52%,
+      rgba(5, 5, 6, 0.92) 100%),
+    radial-gradient(ellipse at 70% 45%, rgba(214, 0, 28, 0.18), transparent 58%);
 }
 
-/* hero text */
-.hero-content { position: relative; z-index: 2; max-width: 640px; }
+/* layout: content + in-flow stats (no overlap) */
+.hero {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  min-height: 100svh;
+  isolation: isolate;
+}
+.hero > .container {
+  position: relative;
+  z-index: 2;
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  padding-top: calc(var(--nav-h) + clamp(28px, 5vw, 72px));
+  padding-bottom: clamp(28px, 4vw, 56px);
+  min-height: 0;
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: min(700px, 92vw);
+  padding-bottom: 10px;
+}
 .hero-content .eyebrow { display: inline-block; }
-.hero-content h1 { text-wrap: balance; }
-.hero-content .hero-sub { margin-top: 4px; }
-.hero-content .hero-buttons .btn { min-width: 190px; text-align: center; }
+.hero-content h1 {
+  text-wrap: balance;
+  text-shadow: 0 10px 40px rgba(0, 0, 0, 0.55);
+}
+.hero-content .hero-sub {
+  margin-top: 6px;
+  max-width: 560px;
+  text-shadow: 0 6px 24px rgba(0, 0, 0, 0.55);
+}
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: clamp(24px, 3.5vw, 40px);
+}
+.hero-buttons .btn {
+  min-width: 190px;
+  text-align: center;
+}
 
-@media (max-width: 640px) {
-  .hero-bg canvas#hero3d { position: absolute; }
-  .hero-content { max-width: 100%; }
+/* stats bar in normal flow below hero content */
+.hero-stats {
+  position: relative;
+  z-index: 3;
+  margin-top: auto;
+  width: 100%;
+  flex-shrink: 0;
+  background: linear-gradient(180deg, rgba(10,10,11,0.30), rgba(10,10,11,0.92));
+}
+.hero-stat {
+  opacity: 1;
+  transform: none;
+  animation: none !important;
+  min-width: 0;
+}
+
+@media (max-width: 980px) {
+  .hero-content { max-width: 640px; }
+  .hero-bg video.hero-video { object-position: 68% center; }
+}
+@media (max-width: 768px) {
+  .hero { min-height: 100svh; }
+  .hero > .container {
+    align-items: flex-end;
+    padding-top: calc(var(--nav-h) + 24px);
+    padding-bottom: 22px;
+  }
+  .hero-content { max-width: 100%; padding-bottom: 0; }
+  .hero-buttons { gap: 12px; }
+  .hero-buttons .btn { min-width: 0; flex: 1 1 220px; }
+  .hero-stats { position: relative; }
+}
+@media (max-width: 520px) {
+  .hero > .container { padding-bottom: 18px; }
+  .hero-content h1 { font-size: clamp(2.8rem, 14vw, 4.2rem); }
+  .hero-buttons .btn { flex-basis: 100%; }
+  .hero-bg video.hero-video { object-position: 72% 45%; filter: saturate(1.0) contrast(1.06) brightness(0.62); }
+}
+@media (max-height: 760px) and (min-width: 900px) {
+  .hero > .container {
+    padding-top: calc(var(--nav-h) + 18px);
+    padding-bottom: 18px;
+  }
+  .hero-content h1 { font-size: clamp(2.8rem, 6vw, 5.2rem); }
+  .hero-buttons { margin-top: 22px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero-bg canvas#hero3d { transition: none; }
+  .hero-bg video.hero-video { transform: none; }
 }
