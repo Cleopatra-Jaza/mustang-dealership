@@ -1,35 +1,147 @@
 ﻿<div align="center">
 
-![Mustang 3D Dealership Banner](assets/banner.svg)
+<a href="https://cleopatra-jaza.github.io/mustang-dealership/">
+  <img src="assets/hero-3d-stage.svg" alt="Ford Mustang — Next-Gen 3D WebGL Showroom & Configurator" width="100%"/>
+</a>
 
-# MUSTANG DEALERSHIP
+<br/>
+<br/>
 
-**A cinematic, real-time 3D Mustang showroom built with vanilla web tech.**
+[![Live 3D Experience](https://img.shields.io/badge/LIVE_3D_EXPERIENCE-LAUNCH_SHOWROOM-d6001c?style=for-the-badge&logo=googlechrome&logoColor=white&labelColor=0a0a0b)](https://cleopatra-jaza.github.io/mustang-dealership/)
+[![Three.js r128](https://img.shields.io/badge/THREE.JS-r128-000000?style=for-the-badge&logo=threedotjs&logoColor=white&labelColor=111111)](https://threejs.org/)
+[![Web Audio V8](https://img.shields.io/badge/WEB_AUDIO-V8_SYNTH-ff1a35?style=for-the-badge&logo=audacity&logoColor=white&labelColor=0a0a0b)](https://developer.mozilla.org/docs/Web/API/Web_Audio_API)
+[![360 Viewer](https://img.shields.io/badge/360°-INTERACTIVE_VIEWER-d6001c?style=for-the-badge&logo=spinrilla&logoColor=white&labelColor=0a0a0b)](https://cleopatra-jaza.github.io/mustang-dealership/mustangs.html)
+[![Zero Dependencies](https://img.shields.io/badge/ZERO_DEPENDENCIES-STATIC_CLIENT-1f2937?style=for-the-badge&logo=stackblitz&logoColor=white&labelColor=0a0a0b)](#-developer-docs)
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-Visit_Site-d6001c?style=for-the-badge&logo=githubpages&logoColor=white)](https://cleopatra-jaza.github.io/mustang-dealership/)
-[![Three.js](https://img.shields.io/badge/Three.js-r128-000000?style=for-the-badge&logo=threedotjs&logoColor=white)](https://threejs.org/)
-[![JavaScript](https://img.shields.io/badge/JavaScript-ES6%2B-F7DF1E?style=for-the-badge&logo=javascript&logoColor=111111)](https://developer.mozilla.org/docs/Web/JavaScript)
-[![Web Audio API](https://img.shields.io/badge/Web_Audio_API-V8_Synth-ff1a35?style=for-the-badge&logo=audacity&logoColor=white)](https://developer.mozilla.org/docs/Web/API/Web_Audio_API)
-[![License: MIT](https://img.shields.io/badge/License-MIT-2ea44f?style=for-the-badge)](./LICENSE)
+<br/>
+
+**A cinematic Ford Mustang digital showroom** — procedural 3D WebGL hero, synthesized V8 audio, 360° model inspection, and a live build configurator. Built as a zero-dependency static client.
 
 </div>
 
----
+<br/>
 
-## Architectural Highlights
+## Showroom Fleet Gallery
 
-- **Procedural 3D WebGL hero (Three.js r128):** The home page renders a real-time Mustang scene in code (`js/hero3d.js`) with an extruded fastback silhouette, neon grid floor, speed streaks, ember particles, mouse parallax, and scroll-driven camera orbit. It includes performance guards (pause when hidden/off-screen), reduced-motion handling, and a safe fallback to the static hero image when WebGL is unavailable.
-- **Web Audio V8 engine synthesis:** `js/main.js` builds a browser-native engine rumble using layered oscillators, filtering, and LFO modulation (no sampled engine audio file required), with start/stop/mute controls and racing-page audio sync.
-- **Interactive 360° showroom viewer:** `js/mustangs.js` powers the collection grid and modal viewer with per-model data, drag-to-rotate frame logic (`assets/360/<model-id>/frame_*.jpg` when present), zoom/fullscreen controls, and resilient fallback to the model image.
-- **Live order configurator + summary export:** `js/order.js` drives model/year/option selection, live estimated pricing, form validation, confirmation modal, generated order reference, and downloadable plain-text order summary.
-- **Multi-page premium front-end system:** Five pages (`index.html`, `mustangs.html`, `order.html`, `racing.html`, `contact.html`) share a dark neon-red design system (`css/style.css`, `css/hero3d.css`) with responsive layout, animated reveals, and no build step.
+<div align="center">
+<table>
+  <tr>
+    <td align="center" valign="top">
+      <a href="https://cleopatra-jaza.github.io/mustang-dealership/mustangs.html">
+        <img src="assets/cars/mustang-dark-horse-2024.webp" alt="2024 Mustang Dark Horse" width="280"/>
+      </a>
+      <br/><br/>
+      <b>Mustang Dark Horse</b><br/>
+      <sub>2024 • 5.0L Coyote V8 (Tuned) • 500 HP</sub><br/>
+      <sub><b>Starting at ₹1,85,00,000</b></sub>
+    </td>
+    <td align="center" valign="top">
+      <a href="https://cleopatra-jaza.github.io/mustang-dealership/mustangs.html">
+        <img src="assets/cars/mustang-dark-horse-premium-2024.webp" alt="2024 Mustang Dark Horse Premium" width="280"/>
+      </a>
+      <br/><br/>
+      <b>Dark Horse Premium</b><br/>
+      <sub>2024 • 5.0L Coyote V8 (Tuned) • 500 HP</sub><br/>
+      <sub><b>Starting at ₹2,10,00,000</b></sub>
+    </td>
+    <td align="center" valign="top">
+      <a href="https://cleopatra-jaza.github.io/mustang-dealership/mustangs.html">
+        <img src="assets/cars/mustang-gt-premium-2024.webp" alt="2024 Mustang GT Premium" width="280"/>
+      </a>
+      <br/><br/>
+      <b>Mustang GT Premium</b><br/>
+      <sub>2024 • 5.0L Coyote V8 • 486 HP</sub><br/>
+      <sub><b>Starting at ₹1,65,00,000</b></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" valign="top">
+      <a href="https://cleopatra-jaza.github.io/mustang-dealership/mustangs.html">
+        <img src="assets/cars/mustang-gt-2024.webp" alt="2024 Mustang GT" width="280"/>
+      </a>
+      <br/><br/>
+      <b>Mustang GT</b><br/>
+      <sub>2024 • 5.0L Coyote V8 • 486 HP</sub><br/>
+      <sub><b>Starting at ₹1,45,00,000</b></sub>
+    </td>
+    <td align="center" valign="top">
+      <a href="https://cleopatra-jaza.github.io/mustang-dealership/mustangs.html">
+        <img src="assets/cars/mustang-mach-1-2023.webp" alt="2023 Mustang Mach 1" width="280"/>
+      </a>
+      <br/><br/>
+      <b>Mustang Mach 1</b><br/>
+      <sub>2023 • 5.0L Coyote V8 • 480 HP</sub><br/>
+      <sub><b>Starting at ₹1,75,00,000</b></sub>
+    </td>
+    <td align="center" valign="top">
+      <a href="https://cleopatra-jaza.github.io/mustang-dealership/mustangs.html">
+        <img src="assets/cars/mustang-ecoboost-2024.webp" alt="2024 Mustang EcoBoost" width="280"/>
+      </a>
+      <br/><br/>
+      <b>Mustang EcoBoost</b><br/>
+      <sub>2024 • 2.3L Turbo I4 • 315 HP</sub><br/>
+      <sub><b>Starting at ₹95,00,000</b></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" valign="top">
+      <a href="https://cleopatra-jaza.github.io/mustang-dealership/mustangs.html">
+        <img src="assets/cars/mustang-convertible-2024.webp" alt="2024 Mustang Convertible" width="280"/>
+      </a>
+      <br/><br/>
+      <b>Mustang Convertible</b><br/>
+      <sub>2024 • 5.0L Coyote V8 • 486 HP</sub><br/>
+      <sub><b>Starting at ₹1,55,00,000</b></sub>
+    </td>
+    <td align="center" valign="middle" colspan="2">
+      <sub><b>7 MODELS</b> • REAL ASSET GALLERY • 360° INSPECTION • LIVE CONFIGURATOR</sub>
+      <br/><br/>
+      <a href="https://cleopatra-jaza.github.io/mustang-dealership/mustangs.html"><b>ENTER THE SHOWROOM →</b></a>
+    </td>
+  </tr>
+</table>
+</div>
 
-## Project Structure
+<br/>
+
+<div align="center">
+  <img src="assets/divider-neon.svg" alt="Telemetry divider" width="100%"/>
+</div>
+
+<br/>
+
+## 3D Engine & Telemetry Architecture
+
+<div align="center">
+  <img src="assets/architecture-3d.svg" alt="Mustang 3D system architecture diagram" width="100%"/>
+</div>
+
+<br/>
+
+| Page | Core Interactive Tech | Experience |
+|---|---|---|
+| `index.html` | Three.js r128 procedural WebGL scene (`hero3d.js`) + Web Audio V8 synth (`main.js`) | Real-time 3D hero, mouse/scroll camera motion, engine start/mute, cinematic landing flow |
+| `mustangs.html` | Data-driven model grid + 360° turntable engine (`mustangs.js`) | Fleet browsing, filters, drag-to-rotate inspection, zoom/fullscreen modal |
+| `order.html` | Live configurator & pricing logic (`order.js`) + shared model data | Build selection, validation, live estimated total, confirmation + downloadable summary |
+| `racing.html` | Video control layer (`racing.js`) + shared audio state | Full-screen racing media experience with playback/mute/fullscreen controls |
+| `contact.html` | Form validation + showroom/contact UI (`contact.js`) | Lead/contact flow, showroom details, embedded map and directions |
+
+<br/>
+
+## Developer Docs
+
+<details>
+<summary><b>📁 Project Folder Tree</b></summary>
+
+<br/>
 
 ```text
 mustang-dealership/
 ├── assets/
+│   ├── architecture-3d.svg
 │   ├── banner.svg
+│   ├── divider-neon.svg
+│   ├── hero-3d-stage.svg
 │   ├── hero.mp4
 │   ├── cars/
 │   │   ├── mustang-convertible-2024.webp
@@ -62,37 +174,50 @@ mustang-dealership/
 └── README.md
 ```
 
-## Quick Start
+</details>
+
+<details>
+<summary><b>⚡ Local Quick Start</b></summary>
+
+<br/>
 
 ```bash
 git clone https://github.com/Cleopatra-Jaza/mustang-dealership.git
 cd mustang-dealership
 ```
 
-Run locally with any static server (recommended):
+Run with a static server (recommended):
 
 ```bash
-# Python 3
 python -m http.server 8000
 ```
 
-Then open `http://localhost:8000` in your browser.
+Open `http://localhost:8000`.
 
-**Alternative:** open `index.html` directly, or use the VS Code Live Server extension.
+Alternative:
 
-## Pages
+```bash
+npx serve .
+```
 
-- `index.html` — 3D hero landing page and brand experience
-- `mustangs.html` — Mustang collection + 360° viewer
-- `order.html` — configurator/order request flow
-- `racing.html` — racing media showcase
-- `contact.html` — contact and showroom info
+</details>
 
-## Notes
+<details>
+<summary><b>🧩 Asset & Runtime Notes</b></summary>
 
-- 360° viewer expects optional frame sequences at `assets/360/<model-id>/frame_0.jpg` ... `frame_35.jpg`; if missing, the viewer falls back to the model image.
-- This is an independent demo/showroom concept and is not affiliated with Ford Motor Company.
+<br/>
 
-## License
+- The 360° viewer looks for frame sequences at `assets/360/<model-id>/frame_0.jpg` ... `frame_35.jpg`. If frames are missing, it falls back to the model's own image.
+- The hero 3D scene degrades gracefully to a static visual when WebGL is unavailable and respects reduced-motion preferences.
+- Model imagery and specs are driven by `js/mustangs.js`.
 
-This project is licensed under the [MIT License](./LICENSE).
+</details>
+
+<br/>
+
+<div align="center">
+  <img src="assets/divider-neon.svg" alt="Telemetry divider" width="100%"/>
+  <br/><br/>
+  <sub><b>MUSTANG DEALERSHIP</b> — Independent digital showroom concept for portfolio/demo use.</sub><br/>
+  <sub>Not affiliated with or endorsed by Ford Motor Company. Ford and Mustang are trademarks of their respective owners.</sub>
+</div>
