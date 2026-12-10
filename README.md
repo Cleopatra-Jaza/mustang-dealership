@@ -15,11 +15,11 @@
 
 <br/>
 
-<p align="center">🌐 **Live Demo:** [https://cleopatra-jaza.github.io/mustang-dealership/](https://cleopatra-jaza.github.io/mustang-dealership/)</p>
+<p align="center">🌐 <strong>Live Demo:</strong> <a href="https://cleopatra-jaza.github.io/mustang-dealership/">https://cleopatra-jaza.github.io/mustang-dealership/</a></p>
 
 <br/>
 
-**A cinematic Ford Mustang digital showroom** — procedural 3D WebGL hero, synthesized V8 audio, 360° model inspection, and a live build configurator. Built as a zero-dependency static client.
+<strong>A cinematic Ford Mustang digital showroom</strong> — procedural 3D WebGL hero, synthesized V8 audio, 360° model inspection, and a live build configurator. Built as a zero-dependency static client.
 
 </div>
 
