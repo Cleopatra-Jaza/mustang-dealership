@@ -15,6 +15,10 @@
 
 <br/>
 
+<p align="center">🌐 **Live Demo:** [https://cleopatra-jaza.github.io/mustang-dealership/](https://cleopatra-jaza.github.io/mustang-dealership/)</p>
+
+<br/>
+
 **A cinematic Ford Mustang digital showroom** — procedural 3D WebGL hero, synthesized V8 audio, 360° model inspection, and a live build configurator. Built as a zero-dependency static client.
 
 </div>
