@@ -1,63 +1,199 @@
-﻿<svg width="900" height="240" viewBox="0 0 900 240" xmlns="http://w3.org">
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 240" width="900" height="240" role="img" aria-label="Mustang Dealership real-time 3D WebGL showroom banner">
   <defs>
     <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#060608"/>
-      <stop offset="50%" stop-color="#140407"/>
-      <stop offset="100%" stop-color="#060608"/>
+      <stop offset="55%" stop-color="#0d090b"/>
+      <stop offset="100%" stop-color="#140407"/>
     </linearGradient>
-    <linearGradient id="neon" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#d6001c"/>
-      <stop offset="50%" stop-color="#ff1a35"/>
+    <linearGradient id="redFade" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ff1a35" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#ff1a35" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#ff1a35" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="carBody" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8a0012"/>
+      <stop offset="45%" stop-color="#ff2a40"/>
       <stop offset="100%" stop-color="#d6001c"/>
     </linearGradient>
-    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+    <filter id="glow" x="-20%" y="-40%" width="140%" height="180%" color-interpolation-filters="sRGB">
       <feGaussianBlur stdDeviation="4" result="blur"/>
       <feMerge>
         <feMergeNode in="blur"/>
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
+    <filter id="softGlow" x="-10%" y="-20%" width="120%" height="140%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <pattern id="microGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#ff1a35" stroke-opacity="0.06" stroke-width="0.8"/>
+    </pattern>
   </defs>
 
-  <rect width="900" height="240" rx="14" fill="url(#bg)" stroke="#ff1a35" stroke-width="2" stroke-opacity="0.6"/>
+  <!-- Background -->
+  <rect width="900" height="240" fill="url(#bg)"/>
+  <rect width="900" height="240" fill="url(#microGrid)"/>
 
-  <!-- Perspective Neon Grid -->
-  <g stroke="#ff1a35" stroke-opacity="0.22" stroke-width="1">
-    <line x1="0" y1="185" x2="900" y2="185"/>
-    <line x1="0" y1="202" x2="900" y2="202"/>
-    <line x1="0" y1="222" x2="900" y2="222"/>
-    <line x1="150" y1="175" x2="40" y2="240"/>
-    <line x1="300" y1="175" x2="220" y2="240"/>
-    <line x1="450" y1="175" x2="450" y2="240"/>
-    <line x1="600" y1="175" x2="680" y2="240"/>
-    <line x1="750" y1="175" x2="860" y2="240"/>
-  </g>
+  <!-- Ambient top/bottom neon lines -->
+  <rect x="0" y="0" width="900" height="2" fill="url(#redFade)" opacity="0.85"/>
+  <rect x="0" y="238" width="900" height="2" fill="url(#redFade)" opacity="0.85"/>
 
-  <!-- Stylized Neon Mustang Fastback Silhouette -->
-  <g transform="translate(260, 128)" filter="url(#glow)">
-    <path d="M 10,38 L 22,22 L 115,16 L 175,2 L 265,4 L 335,20 L 368,24 L 372,38 L 325,38 A 22,22 0 0,0 281,38 L 105,38 A 22,22 0 0,0 61,38 Z" fill="#1a0508" stroke="#ff1a35" stroke-width="2.5">
-      <animate attributeName="stroke-opacity" values="0.6;1;0.6" dur="2.2s" repeatCount="indefinite"/>
-    </path>
-    <circle cx="83" cy="38" r="15" fill="#09090b" stroke="#ff1a35" stroke-width="2.5"/>
-    <circle cx="303" cy="38" r="15" fill="#09090b" stroke="#ff1a35" stroke-width="2.5"/>
-    <!-- Headlight glow -->
-    <ellipse cx="368" cy="29" rx="6" ry="3" fill="#ffffff">
-      <animate attributeName="opacity" values="0.5;1;0.5" dur="1.5s" repeatCount="indefinite"/>
+  <!-- Perspective floor grid -->
+  <g transform="translate(0,10)">
+    <path d="M0 190 L360 145 L540 145 L900 190 L900 240 L0 240 Z" fill="#0a0203" opacity="0.95"/>
+    <ellipse cx="450" cy="196" rx="250" ry="22" fill="#d6001c" opacity="0.16">
+      <animate attributeName="opacity" values="0.10;0.22;0.10" dur="3.2s" repeatCount="indefinite"/>
+      <animate attributeName="rx" values="230;260;230" dur="3.2s" repeatCount="indefinite"/>
     </ellipse>
+    <g stroke="#ff1a35" fill="none" stroke-width="1">
+      <!-- horizontal depth lines -->
+      <line x1="0" y1="160" x2="900" y2="160" stroke-opacity="0.18"/>
+      <line x1="0" y1="175" x2="900" y2="175" stroke-opacity="0.20"/>
+      <line x1="0" y1="194" x2="900" y2="194" stroke-opacity="0.24"/>
+      <line x1="0" y1="218" x2="900" y2="218" stroke-opacity="0.28"/>
+      <!-- perspective lines converging to vanishing point -->
+      <line x1="450" y1="145" x2="-120" y2="240" stroke-opacity="0.30"/>
+      <line x1="450" y1="145" x2="80" y2="240" stroke-opacity="0.30"/>
+      <line x1="450" y1="145" x2="260" y2="240" stroke-opacity="0.30"/>
+      <line x1="450" y1="145" x2="390" y2="240" stroke-opacity="0.28"/>
+      <line x1="450" y1="145" x2="510" y2="240" stroke-opacity="0.28"/>
+      <line x1="450" y1="145" x2="640" y2="240" stroke-opacity="0.30"/>
+      <line x1="450" y1="145" x2="820" y2="240" stroke-opacity="0.30"/>
+      <line x1="450" y1="145" x2="1020" y2="240" stroke-opacity="0.30"/>
+    </g>
   </g>
 
-  <!-- Title & Subtitle -->
-  <text x="450" y="68" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="38" font-weight="900" letter-spacing="6" filter="url(#glow)">
-    MUSTANG DEALERSHIP
-  </text>
-  <text x="450" y="98" text-anchor="middle" fill="#ff1a35" font-family="Segoe UI, monospace" font-size="14" font-weight="700" letter-spacing="4">
-    REAL-TIME 3D WEBGL SHOWROOM • THREE.JS • WEB AUDIO V8
-    <animate attributeName="opacity" values="0.7;1;0.7" dur="2.5s" repeatCount="indefinite"/>
-  </text>
+  <!-- Animated horizontal neon scan line -->
+  <g>
+    <rect x="0" y="0" width="900" height="18" fill="#ff1a35" opacity="0.03">
+      <animate attributeName="y" values="-20;240;-20" dur="5.5s" repeatCount="indefinite"/>
+    </rect>
+    <line x1="0" y1="0" x2="900" y2="0" stroke="#ff1a35" stroke-width="1.5" opacity="0.35">
+      <animate attributeName="y1" values="-10;245;-10" dur="5.5s" repeatCount="indefinite"/>
+      <animate attributeName="y2" values="-10;245;-10" dur="5.5s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.15;0.45;0.15" dur="5.5s" repeatCount="indefinite"/>
+    </line>
+  </g>
 
-  <!-- Animated Scan Line -->
-  <rect x="40" y="112" width="820" height="2" fill="url(#neon)" opacity="0.8">
-    <animate attributeName="width" values="100;820;100" dur="4s" repeatCount="indefinite"/>
-    <animate attributeName="x" values="400;40;400" dur="4s" repeatCount="indefinite"/>
-  </rect>
+  <!-- Sleek glowing Mustang fastback silhouette (side profile) -->
+  <g transform="translate(235,112)" filter="url(#glow)">
+    <!-- underglow -->
+    <ellipse cx="215" cy="78" rx="185" ry="10" fill="#ff1a35" opacity="0.20">
+      <animate attributeName="opacity" values="0.12;0.28;0.12" dur="2.4s" repeatCount="indefinite"/>
+    </ellipse>
+
+    <!-- body fill -->
+    <path d="M28,66 L62,66 L68,50 L78,47 C98,42 145,38 190,37 L252,37 L306,26 L365,24 C390,25 412,38 424,50 L432,58 L432,66 L404,66
+             A28,28 0 0 1 348,66 L128,66 A28,28 0 0 1 72,66 Z"
+          fill="#160306" fill-opacity="0.92"/>
+
+    <!-- main silhouette outline -->
+    <path d="M28,66 L62,66 L68,50 L78,47 C98,42 145,38 190,37 L252,37 L306,26 L365,24 C390,25 412,38 424,50 L432,58 L432,66 L404,66
+             M348,66 L128,66 M72,66 L28,66 L22,56 L24,49 L68,50"
+          fill="none" stroke="url(#carBody)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+
+    <!-- roofline / greenhouse -->
+    <path d="M190,37 L252,37 L306,26 L358,25 L372,37" fill="none" stroke="#ff5a6a" stroke-width="1.6"/>
+    <path d="M198,39 L252,39 L302,30 L352,29 L364,39 Z" fill="#ff1a35" fill-opacity="0.06" stroke="#ff7a88" stroke-opacity="0.55" stroke-width="0.9"/>
+
+    <!-- hood & front detail -->
+    <path d="M372,37 L412,41 L428,54" fill="none" stroke="#ff4e62" stroke-width="1.5"/>
+    <path d="M408,52 L428,56" fill="none" stroke="#ffb0b8" stroke-width="1" stroke-opacity="0.7"/>
+
+    <!-- headlight (pulsing) -->
+    <path d="M414,53 L430,57 L429,64 L412,62 Z" fill="#fff4ea" stroke="#ffd8ca" stroke-width="0.8">
+      <animate attributeName="fill-opacity" values="0.55;1;0.55" dur="1.8s" repeatCount="indefinite"/>
+      <animate attributeName="stroke-opacity" values="0.5;1;0.5" dur="1.8s" repeatCount="indefinite"/>
+    </path>
+    <!-- headlight glow bloom -->
+    <ellipse cx="426" cy="59" rx="10" ry="5" fill="#ffd8c8" opacity="0.35">
+      <animate attributeName="opacity" values="0.15;0.45;0.15" dur="1.8s" repeatCount="indefinite"/>
+      <animate attributeName="rx" values="8;12;8" dur="1.8s" repeatCount="indefinite"/>
+    </ellipse>
+
+    <!-- rear fastback / tail panel -->
+    <path d="M28,66 L22,56 L24,49 L68,49" fill="none" stroke="#ff4e62" stroke-width="1.4"/>
+    <path d="M25,55 L58,55 L58,63 L29,63 Z" fill="#ff1a35" fill-opacity="0.10" stroke="#ff3350" stroke-width="0.8"/>
+    <!-- triple tail lights (pulsing) -->
+    <g filter="url(#softGlow)">
+      <rect x="26" y="56" width="8" height="6" rx="0.8" fill="#ff1a35">
+        <animate attributeName="opacity" values="0.45;1;0.45" dur="1.4s" repeatCount="indefinite"/>
+      </rect>
+      <rect x="36" y="56" width="8" height="6" rx="0.8" fill="#ff1a35">
+        <animate attributeName="opacity" values="0.45;1;0.45" dur="1.4s" begin="0.2s" repeatCount="indefinite"/>
+      </rect>
+      <rect x="46" y="56" width="8" height="6" rx="0.8" fill="#ff1a35">
+        <animate attributeName="opacity" values="0.45;1;0.45" dur="1.4s" begin="0.4s" repeatCount="indefinite"/>
+      </rect>
+    </g>
+
+    <!-- wheel arches -->
+    <path d="M72,66 A28,28 0 0 1 128,66" fill="none" stroke="#ff4058" stroke-width="1.8"/>
+    <path d="M348,66 A28,28 0 0 1 404,66" fill="none" stroke="#ff4058" stroke-width="1.8"/>
+
+    <!-- wheels -->
+    <g>
+      <circle cx="100" cy="66" r="24" fill="#0b0b0d" stroke="#ff1a35" stroke-width="1.6"/>
+      <circle cx="100" cy="66" r="15" fill="none" stroke="#ff8a96" stroke-width="0.9" stroke-opacity="0.8"/>
+      <circle cx="100" cy="66" r="3.5" fill="#ff1a35" fill-opacity="0.85"/>
+      <g stroke="#ffb0b8" stroke-width="1" stroke-linecap="round" stroke-opacity="0.85">
+        <line x1="100" y1="51" x2="100" y2="58"/>
+        <line x1="100" y1="74" x2="100" y2="81"/>
+        <line x1="85" y1="66" x2="92" y2="66"/>
+        <line x1="108" y1="66" x2="115" y2="66"/>
+        <line x1="89.5" y1="55.5" x2="94.5" y2="60.5"/>
+        <line x1="105.5" y1="71.5" x2="110.5" y2="76.5"/>
+        <line x1="110.5" y1="55.5" x2="105.5" y2="60.5"/>
+        <line x1="94.5" y1="71.5" x2="89.5" y2="76.5"/>
+      </g>
+    </g>
+    <g>
+      <circle cx="376" cy="66" r="24" fill="#0b0b0d" stroke="#ff1a35" stroke-width="1.6"/>
+      <circle cx="376" cy="66" r="15" fill="none" stroke="#ff8a96" stroke-width="0.9" stroke-opacity="0.8"/>
+      <circle cx="376" cy="66" r="3.5" fill="#ff1a35" fill-opacity="0.85"/>
+      <g stroke="#ffb0b8" stroke-width="1" stroke-linecap="round" stroke-opacity="0.85">
+        <line x1="376" y1="51" x2="376" y2="58"/>
+        <line x1="376" y1="74" x2="376" y2="81"/>
+        <line x1="361" y1="66" x2="368" y2="66"/>
+        <line x1="384" y1="66" x2="391" y2="66"/>
+        <line x1="365.5" y1="55.5" x2="370.5" y2="60.5"/>
+        <line x1="381.5" y1="71.5" x2="386.5" y2="76.5"/>
+        <line x1="386.5" y1="55.5" x2="381.5" y2="60.5"/>
+        <line x1="370.5" y1="71.5" x2="365.5" y2="76.5"/>
+      </g>
+    </g>
+
+    <!-- side accent line -->
+    <path d="M135,60 L340,60" fill="none" stroke="#ff1a35" stroke-opacity="0.35" stroke-width="1"/>
+  </g>
+
+  <!-- Title -->
+  <g text-anchor="middle" font-family="Arial Black, Impact, 'Bebas Neue', sans-serif">
+    <text x="450" y="62" font-size="52" letter-spacing="7" fill="#ff1a35" opacity="0.16">MUSTANG DEALERSHIP</text>
+    <text x="450" y="62" font-size="52" letter-spacing="7" fill="#ffffff" filter="url(#softGlow)">MUSTANG DEALERSHIP</text>
+    <text x="450" y="62" font-size="52" letter-spacing="7" fill="none" stroke="#ff1a35" stroke-width="0.9" opacity="0.95">MUSTANG DEALERSHIP</text>
+  </g>
+
+  <!-- Subtitle -->
+  <g text-anchor="middle" font-family="Consolas, 'Courier New', monospace">
+    <text x="450" y="90" font-size="13" letter-spacing="4.5" fill="#ff97a3">REAL-TIME 3D WEBGL SHOWROOM • THREE.JS • WEB AUDIO V8</text>
+  </g>
+
+  <!-- Corner HUD accents -->
+  <g stroke="#ff1a35" stroke-width="1.5" fill="none" stroke-opacity="0.75">
+    <path d="M22 34 L22 18 L38 18"/>
+    <path d="M862 18 L878 18 L878 34"/>
+    <path d="M22 206 L22 222 L38 222"/>
+    <path d="M862 222 L878 222 L878 206"/>
+  </g>
+  <g font-family="Consolas, 'Courier New', monospace" font-size="8" fill="#ff7a88" letter-spacing="2">
+    <text x="32" y="30">SYS//ONLINE</text>
+    <text x="792" y="30">MUSTANG.3D</text>
+    <text x="32" y="214">V8 SYNTH</text>
+    <text x="806" y="214">WEBGL</text>
+  </g>
 </svg>
